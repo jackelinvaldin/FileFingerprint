@@ -24,6 +24,13 @@ __pycache__/
 *.pfx
 *.keystore
 *.jks
+*.p12
+*.apk
+*.aab
+*.aar
+/android/keys/
+/android/web/dist/
+password.txt
 .idea/
 .vscode/
 Thumbs.db

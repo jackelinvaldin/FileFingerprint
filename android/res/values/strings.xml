@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">文件指纹</string>
+    <string name="scan">新建扫描</string>
+    <string name="finder">快速查找</string>
+    <string name="storage">存储分析</string>
+    <string name="results">扫描结果</string>
+    <color name="deep">#014372</color>
+</resources>

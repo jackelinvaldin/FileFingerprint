@@ -1,0 +1,77 @@
+/* What a phone needs on top of base.css: room for the system bars, sheets instead of
+   windows, and nothing that repaints the page while a finger moves it. */
+:root{
+  --it:0px;--ir:0px;--ib:0px;--il:0px;
+  --top:calc(var(--it) + 3.5rem);--bottom:calc(var(--ib) + 6.4rem);
+  --clear:100%;--dense:100%;--frost:none
+}
+:root[data-mode=dark]{--clear:100%;--dense:100%;--frost:none}
+/* A strong phone shows the frosted glass of the desktop. */
+:root[data-rich]{--clear:76%;--dense:88%;--frost:blur(20px) saturate(1.6) brightness(1.25)}
+:root[data-rich][data-mode=dark]{--clear:62%;--dense:80%;--frost:blur(20px) saturate(1.4) brightness(.8)}
+html{font-size:16px;scrollbar-gutter:auto;-webkit-text-size-adjust:none;overscroll-behavior:none}
+html:has(dialog[open]){overflow:hidden}
+body{min-height:var(--screen);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{min-height:var(--screen)}
+:is(input,textarea,code){user-select:text;-webkit-user-select:text}
+img{-webkit-user-drag:none}
+/* Older WebViews do not know scrollbar-width. */
+::-webkit-scrollbar{display:none}
+.float{backdrop-filter:none}
+/* Fields below 16px would make some browsers zoom in; the label size stays as it was. */
+.icon{width:2.75rem;height:2.75rem}
+.text{min-height:2.75rem}
+input:not([type=range],[type=checkbox]),textarea{padding:.75rem .9rem}
+input[type=checkbox]{width:1.6rem;height:1.6rem;position:relative}
+input[type=checkbox]::before{width:.42rem;height:.8rem}
+input[type=checkbox]::after{content:'';position:absolute;inset:-.7rem}
+.slider{--knob:1.6rem;height:2.4rem;touch-action:pan-y}
+.chip{min-height:2.6rem}
+.search{max-width:none;flex:1 1 100%}
+h1{font-size:clamp(2rem,9vw,3.6rem)}
+.crest{padding-bottom:1.4rem;margin-bottom:1.8rem}
+.crest .actions>button{flex:1 1 auto}
+/* Rows arrive, but do not follow the scrolling. */
+.rise{animation:rise .42s var(--ease) both;animation-delay:calc(min(var(--i,0),9)*26ms);animation-timeline:auto}
+.flowIn{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(-1rem)}}
+.fades{mask:none;animation:none}
+
+/* Every window is a sheet that comes up from the lower edge. */
+dialog:not(.photo-viewer),dialog.sheet{
+  inset:auto 0 0;margin:0 auto;width:100%;max-width:38rem;height:auto;max-height:calc(100dvh - var(--it) - .8rem);
+  border-radius:24px 24px 0 0;padding-bottom:var(--ib);opacity:1;transform:translateY(102%);transform-origin:50% 100%;
+  transition:transform .26s cubic-bezier(.4,0,.9,.6),overlay .26s allow-discrete,display .26s allow-discrete;contain:layout paint
+}
+dialog:not(.photo-viewer)[open]{transform:none;transition:transform .3s var(--ease);animation:sheet .4s var(--ease)}
+@keyframes sheet{from{transform:translateY(102%)}}
+dialog.sheet{height:min(46rem,calc(100dvh - var(--it) - .8rem))}
+dialog::backdrop{opacity:0}
+dialog[open]::backdrop{opacity:1;animation:veil .24s}
+@keyframes veil{from{opacity:0}}
+dialog[open]>.dialog-main>*,dialog[open] .dialog-main>section{animation:none}
+.dialog-head{position:relative;padding:1.5rem .8rem .5rem 1.25rem;touch-action:none}
+.dialog-head::before{content:'';position:absolute;top:.6rem;left:50%;width:2.4rem;height:.28rem;margin-left:-1.2rem;border-radius:1rem;background:color-mix(in oklab,var(--ink) 24%,transparent)}
+.dialog-head h2{font-size:1.45rem;gap:.7rem}
+.dialog-head h2 .tile{width:2.5rem;height:2.5rem}
+.dialog-main{padding:.6rem 1.25rem 1.2rem;gap:1.2rem}
+.dialog-footer{padding:.8rem 1.25rem 1rem}
+.dialog-footer>button{flex:1 1 0;min-height:3.1rem;padding-inline:.6rem}
+.modalError{margin-inline:1.25rem}
+.tip.float{z-index:20}
+
+/* Long lists only cost what is on the screen. */
+:is(.findEntry,.binEntry,.log,.space .entry,.errors>div){content-visibility:auto;contain-intrinsic-size:auto 4.4rem}
+.recolor .page,.recolor .rise{animation:none}
+@media(min-width:700px){
+  .crest .actions>button{flex:none}
+  .search{flex:1 1 14rem;max-width:21rem}
+  dialog:not(.photo-viewer){border-radius:24px;inset:0;margin:auto;padding-bottom:0}
+}
+/* Lying on its side a phone has little height, so the big headings step back. */
+@media(max-height:480px){
+  :root{--top:calc(var(--it) + 2.9rem);--bottom:calc(var(--ib) + 4.6rem)}
+  h1{font-size:2rem}
+  .home h1:not(#_){font-size:2.7rem}
+  .home{gap:.8rem}
+}
