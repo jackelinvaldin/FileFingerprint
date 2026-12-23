@@ -1,0 +1,30 @@
+# Local builds, dependencies and checks
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.qa/
+.taste-skill/
+.filefingerprint-bin/
+*.py[cod]
+*.log
+*.db
+*.db-*
+*.sqlite*
+*.exe
+*.zip
+*.tgz
+/交付/
+
+# Local settings and signing material
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.keystore
+*.jks
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini

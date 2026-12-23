@@ -1,0 +1,30 @@
+文件指纹 · AI 辅助图片识别
+
+本机模型
+MobileNetV2 1.0，ImageNet 预训练，ONNX opset 12，单精度。
+上游项目为 ONNX Model Zoo，依据 Apache License 2.0 提供。
+https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet
+https://github.com/onnx/models/blob/main/validated/vision/classification/mobilenet/model/mobilenetv2-12.onnx
+
+原始文件 mobilenetv2-12.onnx
+SHA-256  c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5
+
+随软件分发的是修改版 mobilenetv2-gap.onnx
+SHA-256  35776eb2f1af25c09e346b0a2416a388a28c28384467d4faf581ed6806a2f211
+
+修改内容
+保留最后一层全局平均池化及之前的图结构与权重，移除分类头和用于转换输出形状的节点、参数，改为输出池化节点 464 的 1280 维特征。在模型说明字段中注明了来源和改动。许可全文见 MobileNetV2-Apache-2.0.txt。
+
+原项目列出的贡献者
+ankkhedia、abhinavs95（Amazon AI）
+mengniwang95、airMeng、ftian1、hshen14（Intel）
+
+识别范围
+软件将已按方向信息校正的 RGB 图像缩放至 224 × 224，按 ImageNet 通道均值和标准差处理，再将输出特征归一化。局部裁切、色彩变化和内容接近的图片都可能获得较高的视觉相似度。相似分值仅供人工核对，不能证明两个文件的内容完全一致。个人标记用于调整推荐，不更改预训练模型的权重。
+
+运行环境
+ONNX Runtime 1.32.0（MIT）使用本机 CPU 执行推理。软件在加载推理引擎前关闭遥测，无需联网下载模型。模型和依赖库的许可与通知随本说明一并提供。
+https://github.com/microsoft/onnxruntime
+https://github.com/google/flatbuffers
+https://github.com/protocolbuffers/protobuf
+

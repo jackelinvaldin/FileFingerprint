@@ -1,0 +1,114 @@
+/* Color: a drenched sheet of theme-colored water carries every heading; the work
+   below it sits on quiet neutrals with a trace of the same hue.
+   Type: --display for fixed headings, --num for figures, --text for all the rest.
+   Shape: controls 10px, panels 16px, floating bar 22px, switches and pips round. */
+@font-face{font-family:"FP Display";src:url(./display.woff) format("woff");font-weight:900;font-display:block}
+@property --wave-size{syntax:'<length>';inherits:false;initial-value:0px}
+@property --pour{syntax:'<length>';inherits:false;initial-value:0px}
+@property --fade-top{syntax:'<length>';inherits:false;initial-value:0px}
+@property --fade-end{syntax:'<length>';inherits:false;initial-value:0px}
+:root{
+  color-scheme:light;
+  --l:.55;--lt:.45;--lw:.915;
+  --ld:.40;--lf:.66;--lo:.965;
+  --bg:oklch(.948 .006 var(--ah));
+  --pane:oklch(.985 .003 var(--ah));
+  --sunk:oklch(.915 .009 var(--ah));
+  --line:oklch(.865 .011 var(--ah));
+  --ink:oklch(.235 .022 var(--ah));
+  --dim:oklch(.455 .02 var(--ah));
+  --slab:oklch(.215 .022 var(--ah));
+  --slab-2:oklch(.3 .026 var(--ah));
+  --slab-ink:oklch(.965 .006 var(--ah));
+  --slab-dim:oklch(.755 .016 var(--ah));
+  --on-ink:oklch(.985 .003 var(--ah));
+  --bad:oklch(.5 .18 25);
+  --bad-wash:oklch(.93 .035 25);
+  --warn:oklch(.46 .095 70);
+  --warn-wash:oklch(.93 .055 85);
+  --good:oklch(.47 .1 155);
+  /* Chart hues in an order checked for every kind of color vision, see lib/space.js. */
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;
+  --rest:oklch(.7 .012 var(--ah));--free:oklch(.875 .012 var(--ah));
+  --shade:oklch(.3 .04 var(--ah) / .14);
+  --veil:oklch(.3 .03 var(--ah) / .34);
+  /* Frosted glass for everything that floats: what lies below is blurred and brought
+     close to the surface color first, so text keeps its contrast over any page. */
+  --frost:blur(26px) saturate(1.7) brightness(1.3);
+  --clear:74%;--dense:84%;
+  --rim:inset 0 1px 0 oklch(1 0 0 / .75),inset 0 0 0 1px oklch(1 0 0 / .38);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+  --display:"FP Display","Microsoft YaHei UI","PingFang SC",sans-serif;
+  --num:Bahnschrift,"DIN Alternate","Segoe UI Variable Display","Segoe UI","Microsoft YaHei UI",sans-serif;
+  --text:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+  --r:10px;--R:16px;
+}
+@media(prefers-color-scheme:dark){:root:not([data-mode]){--bg:oklch(.175 .012 238)}}
+:root[data-mode=dark]{
+  color-scheme:dark;
+  --l:.76;--lt:.8;--lw:.3;
+  --ld:.275;--lf:.54;--lo:.93;
+  --bg:oklch(.175 .012 var(--ah));
+  --pane:oklch(.222 .014 var(--ah));
+  --sunk:oklch(.27 .017 var(--ah));
+  --line:oklch(.335 .018 var(--ah));
+  --ink:oklch(.945 .008 var(--ah));
+  --dim:oklch(.725 .016 var(--ah));
+  --slab:oklch(.285 .02 var(--ah));
+  --slab-2:oklch(.37 .024 var(--ah));
+  --on-ink:oklch(.2 .02 var(--ah));
+  --bad:oklch(.74 .14 22);
+  --bad-wash:oklch(.31 .06 22);
+  --warn:oklch(.83 .11 82);
+  --warn-wash:oklch(.31 .045 78);
+  --good:oklch(.78 .12 155);
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;
+  --rest:oklch(.56 .014 var(--ah));--free:oklch(.31 .016 var(--ah));
+  --frost:blur(28px) saturate(1.5) brightness(.8);
+  --clear:58%;--dense:74%;
+  --rim:inset 0 1px 0 oklch(1 0 0 / .16),inset 0 0 0 1px oklch(1 0 0 / .08);
+  --shade:oklch(.08 .01 var(--ah) / .5);
+  --veil:oklch(.08 .01 var(--ah) / .6);
+}
+:root,[data-color]{
+  --a:oklch(var(--l) var(--c) var(--ah));
+  --b:oklch(var(--l) var(--bc,var(--c)) var(--bh));
+  --at:oklch(var(--lt) var(--c) var(--ah));
+  --wash:oklch(var(--lw) calc(var(--c)*.3) var(--ah));
+  --deep:oklch(var(--ld) calc(var(--c)*.95) var(--ah));
+  --flow:oklch(var(--lf) calc(var(--bc,var(--c))*1.15) var(--bh));
+  --foam:oklch(var(--lo) calc(var(--bc,var(--c))*.22) var(--bh));
+  --band:linear-gradient(100deg,var(--a),var(--b));
+  --glass:color-mix(in oklab,var(--bg) var(--clear),transparent);
+  --glass-dense:color-mix(in oklab,var(--bg) var(--dense),transparent);
+  --well:color-mix(in oklab,var(--pane) 70%,transparent);   /* fields and buttons on glass */
+  --halo:color-mix(in srgb,var(--a) 22%,transparent);
+  --lit:color-mix(in oklab,var(--at) 14%,transparent);
+}
+@media(prefers-reduced-transparency:reduce){:root{--clear:100%!important;--dense:100%!important;--frost:none!important}}
+[data-theme=ocean],[data-color=ocean]{--ah:238;--c:.115;--bh:262;--bc:.13}
+[data-theme=jade],[data-color=jade]{--ah:168;--c:.095;--bh:195;--bc:.09}
+[data-theme=amber],[data-color=amber]{--ah:66;--c:.115;--bh:45;--bc:.125}
+[data-theme=rose],[data-color=rose]{--ah:8;--c:.165;--bh:345;--bc:.16}
+[data-theme=slate],[data-color=slate]{--ah:250;--c:.022;--bh:250;--bc:.03}
+[data-theme=aurora],[data-color=aurora]{--ah:345;--c:.17;--bh:258;--bc:.15}
+[data-theme=lagoon],[data-color=lagoon]{--ah:172;--c:.1;--bh:248;--bc:.13}
+[data-theme=sunset],[data-color=sunset]{--ah:28;--c:.17;--bh:72;--bc:.13}
+/* Glass lets some of the page through, so quiet text on it is one step darker. */
+:root:not([data-mode=dark]) :is(dialog:not(.photo-viewer),.float){--dim:oklch(.395 .024 var(--ah));--at:oklch(.395 var(--c) var(--ah))}
+/* Everything laid on the water reads the same tokens, turned to foam on deep. */
+.flood{
+  --ink:oklch(.985 .008 var(--bh));
+  --dim:oklch(.895 calc(var(--c)*.3) var(--ah));
+  --on-ink:color-mix(in oklab,var(--deep) 90%,#000);
+  --pane:color-mix(in oklab,var(--deep) 87%,#fff);
+  --sunk:color-mix(in oklab,var(--deep) 76%,#000);
+  --line:color-mix(in oklab,var(--deep) 60%,#fff);
+  --a:var(--foam);--at:oklch(.93 calc(var(--bc)*.5) var(--bh));
+  --well:var(--pane);--halo:color-mix(in srgb,var(--foam) 26%,transparent);
+  --wash:color-mix(in oklab,var(--deep) 76%,#fff);
+  --bad:oklch(.87 .085 25);--bad-wash:color-mix(in oklab,var(--deep) 70%,oklch(.4 .12 25));
+  --warn:oklch(.9 .09 85);--warn-wash:color-mix(in oklab,var(--deep) 60%,#000);
+  color:var(--ink)
+}
